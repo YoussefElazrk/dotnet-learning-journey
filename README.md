@@ -38,5 +38,27 @@ A console library management system in C#.
 
 
 
+```bash
+
+cd LibrarySystem
+
 dotnet run
+
+```
+
+
+
+\## Output
+
+
+
+```
+
+1
+
+True
+
+False
+
+```
 
