@@ -17,7 +17,6 @@ public class Book
             _title = value;
         }
     }
-
     public string Author
     {
         get => _author; private set
