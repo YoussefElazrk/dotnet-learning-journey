@@ -1,4 +1,4 @@
-\# Library System
+# Library System
 
 
 
@@ -6,35 +6,35 @@ A console library management system in C#.
 
 
 
-\## Features
+## Features
 
 
 
-\- Add books and members
+- Add books and members
 
-\- Search books by title or author
+- Search books by title or author
 
-\- Borrow and return books
+- Borrow and return books
 
-\- Limit each member to 3 borrowed books
-
-
-
-\## What I practiced
+- Limit each member to 3 borrowed books
 
 
 
-\- Encapsulation with private setters and validation
-
-\- Separation of concerns across Book, Member and Library
-
-\- Delegation between objects
-
-\- Returning bool for operations that can fail
+## What I practiced
 
 
 
-\## How to run
+- Encapsulation with private setters and validation
+
+- Separation of concerns across Book, Member and Library
+
+- Delegation between objects
+
+- Returning bool for operations that can fail
+
+
+
+## How to run
 
 
 
@@ -48,7 +48,7 @@ dotnet run
 
 
 
-\## Output
+## Output
 
 
 
