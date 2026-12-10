@@ -10,6 +10,16 @@ public class Library
 
     public IReadOnlyList<Member> Members => _members;
 
+    public Book this[int index]
+    {
+        get => _books[index];
+    }
+
+    public Book this[string title]
+    {
+        get => _books.FirstOrDefault(b => b.Title == title);
+    }
+
     public void AddBook(Book book)
     {
         if (book == null)
