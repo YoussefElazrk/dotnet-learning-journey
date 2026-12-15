@@ -8,6 +8,7 @@ A console library management system in C#.
 - Search books by title or author
 - Borrow and return books
 - Limit each member to 3 borrowed books
+- Filtered reports: ReportBooks(title, filter) prints every book that matches a Func<Book, bool>, so the caller decides the rule and Library stays generic.
 
 ## What I practiced
 
@@ -21,6 +22,15 @@ A console library management system in C#.
 ```bash
 cd LibrarySystem
 dotnet run
+```
+
+## Usage
+
+ReportBooks takes a title and a filter, and prints the books that match:
+
+```csharp
+library.ReportBooks("Robert Martin Books", b => b.Author == "Robert Martin");
+library.ReportBooks("Available Books", b => b.IsAvailable);
 ```
 
 ## Output
