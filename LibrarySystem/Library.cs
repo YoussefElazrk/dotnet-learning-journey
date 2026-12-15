@@ -15,9 +15,9 @@ public class Library
         get => _books[index];
     }
 
-    public Book this[string title]
+    public Book? this[string title]
     {
-        get => _books.FirstOrDefault(b => b.Title == title);
+        get => _books.FirstOrDefault(b => string.Equals(b.Title, title, StringComparison.OrdinalIgnoreCase));
     }
 
     public void AddBook(Book book)
@@ -83,5 +83,23 @@ public class Library
         }
 
         return member.BorrowBook(book);
+    }
+
+    public void ReportBooks(string title, Func<Book, bool> filter)
+    {
+
+        Console.WriteLine($"{title}: \n");
+        bool hasBooks = false;
+
+        foreach (var book in _books.Where(filter))
+        {
+            Console.WriteLine(book.GetDetails());
+            hasBooks = true;
+        }
+        if (!hasBooks)
+        {
+            Console.WriteLine("There are no results.");
+        }
+        Console.WriteLine("___________________________");
     }
 }

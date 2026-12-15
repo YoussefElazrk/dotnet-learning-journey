@@ -70,4 +70,14 @@ public class Book
 
         IsAvailable = true;
     }
+    public string AvailabilityStatus()
+    {
+        return IsAvailable ? "Available" : "Not Available";
+    }
+    public string GetDetails()
+    {
+        return $"Title: {Title}, Author: {Author}, ISBN: {Isbn}, Available: {AvailabilityStatus()}";
+    }
+
+
 }
