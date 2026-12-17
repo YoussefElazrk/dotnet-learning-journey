@@ -2,6 +2,8 @@
 
 public class Library
 {
+    public delegate void BookAddedEventHandler(object sender, Book book);
+    public event BookAddedEventHandler? BookAdded;
     private List<Book> _books = new List<Book>();
 
     private List<Member> _members = new List<Member>();
@@ -33,6 +35,8 @@ public class Library
         }
 
         _books.Add(book);
+        BookAdded?.Invoke(this, book);
+
     }
 
     public void AddMember(Member member)
