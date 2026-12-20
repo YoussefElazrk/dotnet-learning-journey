@@ -24,8 +24,8 @@ dotnet run --project 02-operator-overloading/billing
 Expected output:
 
 ```
-300.50 USD
 100.50 USD
+300.70 EGP
 200.00 USD
 300.50 USD
 Error: Cannot add amounts with different currencies
