@@ -13,6 +13,7 @@ understand how a topic worked, and why the code looks the way it does.
 | --- | --- | --- | --- |
 | 01 | Classes, encapsulation, indexers, delegates, events | [library-system](01-classes-and-objects/library-system) | Library management console app. Grew across several topics. |
 | 02 | Operator overloading | [billing](02-operator-overloading/billing) | `Money` type with `+`, validation and `ToString`. |
+| 03 | Finalizers, Dispose and `using` | [invoice-log](03-finalizers/invoice-log) | A file logger that cleans up after itself. |
 
 ## How it is organised
 
@@ -22,6 +23,9 @@ understand how a topic worked, and why the code looks the way it does.
 02-operator-overloading/
   billing/               # console project
   README.md              # what the topic was, requirements, what I learned
+03-finalizers/
+  invoice-log/           # console project
+  README.md
 ```
 
 Each topic folder has its own README with the requirements I was given, where
