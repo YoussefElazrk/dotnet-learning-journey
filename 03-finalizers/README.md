@@ -11,9 +11,10 @@ A small console app whose only job is the `FileLogger` type.
 | --- | --- |
 | Open a file when the logger is created | `FileLogger` constructor |
 | Write a line to the file | `FileLogger.WriteLog` |
-| Close the file when the caller is done | `FileLogger.Dispose` |
+| Close the file when the caller is done | `FileLogger.Dispose` -> `Dispose(true)` |
 | Do not run the finalizer when Dispose already ran | `GC.SuppressFinalize(this)` |
-| Close the file even if nobody called Dispose | `~FileLogger()` |
+| Close the file even if nobody called Dispose | `~FileLogger()` -> `Dispose(false)` |
+| Keep the cleanup code in one place | `Dispose(bool disposing)` |
 
 ## Run it
 
@@ -35,58 +36,14 @@ file: `03-finalizers/invoice-log/bin/Debug/net10.0/log.txt`.
 - If a class owns a resource, it closes it. If the resource is handed to it by
   the caller, the caller closes it.
 
-## The shape real libraries use
+## Why the code looks like this
 
-`Dispose` and the finalizer do not duplicate the cleanup code. Both call one
-private method, and a `bool` says where the call came from.
+`Dispose` and the finalizer both call `Dispose(bool disposing)`, so the cleanup
+code exists once. The `bool` answers one question: is this happening because the
+caller finished with the object, or because the garbage collector found it
+abandoned?
 
-```csharp
-public class FileLogger : IDisposable
-{
-    private readonly StreamWriter _streamWriter;
-    private bool _disposed;
-
-    public FileLogger(string filePath)
-    {
-        _streamWriter = new StreamWriter(filePath, true);
-    }
-
-    public void WriteLog(string message)
-    {
-        if (_disposed)
-            throw new ObjectDisposedException(nameof(FileLogger));
-
-        _streamWriter.WriteLine(message);
-        _streamWriter.Flush();
-    }
-
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    ~FileLogger()
-    {
-        Dispose(false);
-    }
-
-    protected virtual void Dispose(bool disposing)
-    {
-        if (_disposed)
-            return;
-
-        if (disposing)
-        {
-            _streamWriter.Dispose();
-        }
-
-        _disposed = true;
-    }
-}
-```
-
-- `disposing == true` came from `Dispose`: other managed objects are still
-  alive, so closing them is safe.
-- `disposing == false` came from the finalizer: other managed objects may
-  already be finalized, so only the resource this class owns is touched.
+- `true` came from `Dispose`: other managed objects are still alive, so closing
+  them is safe.
+- `false` came from the finalizer: other managed objects may already be
+  finalized, so only the resource this class owns is touched.
